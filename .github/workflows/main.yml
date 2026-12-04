@@ -50,6 +50,9 @@ jobs:
     runs-on: ubuntu-latest
     needs: [Setup-Env, Tests]
     timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - name: Checkout
         uses: Brightspace/third-party-actions@actions/checkout
@@ -68,4 +71,3 @@ jobs:
           DEFAULT_BRANCH: master
           GITHUB_TOKEN: ${{ secrets.D2L_RELEASE_TOKEN }}
           NPM: true
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
